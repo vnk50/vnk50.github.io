@@ -1,17 +1,37 @@
 ---
 layout: default
 ---
-<h1>Hi, I'm {{ site.title | escape }}</h1>
-<p class="muted">{{ site.tagline | escape }}</p>
+<section>
+  <h1>{{ site.title | escape }}</h1>
+  <p class="tagline muted">{{ site.tagline | escape }}</p>
+  <p>Write two or three sentences about yourself here: what you do, what you are interested in, and what you write about.</p>
+</section>
 
-<p>Write two or three sentences about yourself here: what you do, what you are interested in, and what you write about.</p>
+<section>
+  <h2>Certifications</h2>
+  <ul class="list">
+    {% for cert in site.data.certifications %}
+    <li>
+      <span>
+        {% if cert.link %}<a href="{{ cert.link }}">{{ cert.name | escape }}</a>{% else %}{{ cert.name | escape }}{% endif %}
+        <span class="detail muted">{{ cert.issuer | escape }}</span>
+      </span>
+      <span class="muted">{{ cert.year }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 
-<h2>Blog</h2>
-<ul class="posts">
-  {% for post in site.posts %}
-  <li>
-    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    <span class="muted">{{ post.date | date: "%-d %b %Y" }}</span>
-  </li>
-  {% endfor %}
-</ul>
+<section>
+  <h2>Blog</h2>
+  <ul class="list">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <span class="muted">{{ post.date | date: "%-d %b %Y" }}</span>
+    </li>
+    {% else %}
+    <li class="muted">No posts yet.</li>
+    {% endfor %}
+  </ul>
+</section>

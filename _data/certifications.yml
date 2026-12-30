@@ -1,0 +1,11 @@
+# One block per certification, shown in this order.
+# "link" is optional: use it for a Credly badge or verification page.
+- name: OSCP
+  issuer: OffSec
+  year: 2024
+  link: https://www.credential.net/4111dc63-5d55-47b0-ba98-d3ee54fd1f44
+
+- name: CPTS
+  issuer: HTB
+  year: 2024
+  year: https://academy.hackthebox.com/achievement/badge/942416c4-07eb-11ef-b18d-bea50ffe6cb4

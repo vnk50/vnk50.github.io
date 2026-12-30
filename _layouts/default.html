@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <script>
+    // Set the theme before the page is drawn, so it doesn't flash.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header>
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav>
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+      <a href="{{ site.github }}">GitHub</a>
+      <button id="theme" type="button">Theme</button>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme');
+      function label() {
+        button.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+      }
+      button.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+  </script>
+</body>
+</html>
